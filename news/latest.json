@@ -1,0 +1,1 @@
+{"schema": "xiaozhi.news/1", "date": "2026-12-10", "brief": "占位简报：首次投放后由 scripts/write_news.py 覆盖。设备端读到 generated_at 超过 48 小时会提示内容可能过时。", "items": [], "generated_at": "2026-12-10T00:00:00+08:00", "run_id": "placeholder", "publish_attempt": 0}
