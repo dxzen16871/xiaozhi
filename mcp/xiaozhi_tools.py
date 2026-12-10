@@ -81,4 +81,7 @@ except Exception:
     mcp = None
 
 if __name__ == "__main__":
-    print(get_news_brief())
+    if mcp is not None:
+        mcp.run(transport="stdio")
+    else:
+        print(get_news_brief())
