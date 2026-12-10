@@ -1,46 +1,130 @@
 {
-  "brief": "今天的科技新闻集中在国内大厂的组织与产品动向。字节跳动由梁汝波亲自兼管大模型部门，并整合抖音、今日头条等多个产品团队；阿里与荣耀历时三百八十四天共建的AI手机方案正式落地，荣耀Magic9系列首批搭载。北京启动国内首个智驾险试点，覆盖八家车企；国产大模型MiniMax M4进入信通院评测前十，人形机器人三季度全球出货超一点六万台，商汤则在昆明签约建设国产芯片算力中心。整体来看，AI手机、智驾保险与国产算力，是今天最值得关注的三条线。",
+  "brief": "今天是2026年12月10日星期四。中央经济工作会议在北京举行，部署明年经济工作。国家统计局公布，十一月居民消费价格同比上涨百分之零点六，工业生产者出厂价格同比上涨百分之五点三。我国元宇宙领域首个强制性国家标准正式立项，将建立全国统一的数字人身份标识体系。强流重离子加速器装置通过国家验收并投入运行。科研团队利用嫦娥六号月壤样品，首次为月球曾有液态水活动提供岩石学证据。一到十一月我国汽车出口首次突破一千万辆，新能源汽车占比过半。十二月二十八日起铁路实行新运行图，京沪高铁将首开一站直达列车。国际上，美联储加息二十五个基点，加拿大央行连续第二次加息。感谢收听今日要闻。",
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T17:00:00+08:00",
+  "generated_at": "2026-12-11T00:12:16+08:00",
   "items": [
     {
-      "title": "字节跳动大幅调整组织架构，CEO梁汝波亲自兼管大模型部门",
-      "summary": "字节跳动宣布新一轮调整，CEO梁汝波亲自兼任Seed Model大模型部门负责人，并整合抖音、TikTok、今日头条、番茄小说等产品战略、研发与算法团队，原抖音负责人韩尚佑转向AI新业务孵化。",
-      "category": "科技",
-      "url": "https://www.snapallx.com/zh-CN/issues/259"
+      "title": "中央经济工作会议在北京举行，部署2027年经济工作",
+      "summary": "中央经济工作会议12月9日至10日在北京举行，系统总结2026年经济工作，分析当前形势并部署2027年经济工作。",
+      "category": "时政",
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=7959691700011308693&channelId=1215"
     },
     {
-      "title": "阿里巴巴与荣耀共建AI手机方案落地，历时384天",
-      "summary": "2025年9月双方签署战略合作，联合打造下一代AI手机垂域模型矩阵；2026年9月阿里发布Qwen Intelligence，6天后荣耀Magic9系列首批搭载，项目动用端侧、GUI与云端397B模型。",
-      "category": "科技",
-      "url": "https://www.snapallx.com/zh-CN/issues/259"
+      "title": "11月份CPI同比上涨0.6%，PPI同比上涨5.3%",
+      "summary": "国家统计局数据显示，11月份全国居民消费价格同比上涨0.6%、环比下降0.2%，工业生产者出厂价格同比上涨5.3%。",
+      "category": "财经",
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11673746972475574767&channelId=1119"
     },
     {
-      "title": "国内首个智驾险在北京试点落地，覆盖八家车企",
-      "summary": "北京启动智能网联新能源汽车商业保险试点，覆盖L2–L4级车辆，首批纳入北汽、理想、小米、赛力斯等8家车企的372款L2级车型及部分L3/L4运营车辆，15家险企参与。",
-      "category": "国内",
-      "url": "https://www.snapallx.com/zh-CN/issues/259"
+      "title": "我国将建立全国统一数字人身份标识体系",
+      "summary": "中国电子技术标准化研究院消息，元宇宙领域首个强制性国家标准《元宇宙 分类与标识 数字人身份标识要求》正式立项。",
+      "category": "科技",
+      "url": "https://www.zj.chinanews.com/jzkzj/2026-12-10/detail-ihfnuwne9475173.shtml"
     },
     {
-      "title": "MiniMax M4进入信通院12月大模型评测前十，为唯一上榜国产模型",
-      "summary": "中国信通院12月9日公布覆盖30多个国内外模型与智能体的132轮评测结果，稀宇科技MiniMax M4排名第10，是前十中唯一的中国模型。",
+      "title": "强流重离子加速器装置通过国家验收正式运行",
+      "summary": "国家重大科技基础设施强流重离子加速器装置HIAF在广东惠州通过国家验收投入运行，为核科学前沿研究提供关键利器。",
       "category": "科技",
-      "url": "https://kimkj.com/en/ai-board-en/?mod=document&uid=24696"
+      "url": "https://m.thepaper.cn/newsDetail_forward_34665058"
     },
     {
-      "title": "全球人形机器人三季度出货超1.6万台，智元、宇树、优必选合计占74.7%",
-      "summary": "据Counterpoint Research数据，2026年第三季度全球人形机器人出货量超过1.6万台，智元、宇树和优必选三家合计占比74.7%。",
+      "title": "嫦娥六号月壤研究首次证实月球曾有液态水活动",
+      "summary": "南京大学与国家纳米科学中心团队研究嫦娥六号月壤，发现纳米级磁铁矿细脉，首次提供月球曾有液态水活动的岩石学证据。",
       "category": "科技",
-      "url": "https://kimkj.com/en/ai-board-en/?mod=document&uid=24696"
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11673746972475574767&channelId=1119"
     },
     {
-      "title": "商汤将在昆明建设4100P国产芯片算力中心",
-      "summary": "商汤签约在昆明市呈贡区建设4100P算力中心，采用国产芯片，面向算力平台建设。",
+      "title": "1至11月我国汽车出口首次突破千万辆",
+      "summary": "中国汽车工业协会数据显示，1至11月我国汽车出口1030.3万辆，同比增长62.4%，新能源汽车出口517.4万辆占比过半。",
+      "category": "财经",
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=7959691700011308693&channelId=1215"
+    },
+    {
+      "title": "12月28日起全国铁路实行2027年一季度列车运行图",
+      "summary": "调图后北京南至上海虹桥间首次开行一站直达列车4列，最快旅行时间4小时08分，全国图定旅客列车达12418列。",
+      "category": "民生",
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11673746972475574767&channelId=1119"
+    },
+    {
+      "title": "国家医保局：1至11月预付医保基金927亿元",
+      "summary": "全国339个统筹地区医保部门累计向定点医药机构预付医保基金927亿元，制度实施以来累计预付近2000亿元。",
+      "category": "民生",
+      "url": "https://news.bjd.com.cn/2026/12/10/12061548.shtml"
+    },
+    {
+      "title": "中央军委发布《军队战略规划工作条例》",
+      "summary": "中央军委主席习近平签署命令发布条例，自2027年1月1日起施行，进一步提升军队战略规划工作法治化水平。",
+      "category": "时政",
+      "url": "https://news.bjd.com.cn/2026/12/10/12061548.shtml"
+    },
+    {
+      "title": "中国海警依法驱离非法进入钓鱼岛领海日本渔船",
+      "summary": "日本瑞宝丸号渔船非法进入中国钓鱼岛及其附属岛屿领海，中国海警舰艇依法采取必要管控措施并警告驱离。",
+      "category": "时政",
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11673746972475574767&channelId=1119"
+    },
+    {
+      "title": "国家能源局谋划出台新能源高质量发展一揽子政策",
+      "summary": "针对新能源消纳难、收益低等问题，国家能源局拟创新开发模式、拓展非电利用、完善市场机制并纵深推进反内卷。",
+      "category": "财经",
+      "url": "https://news.qq.com/rain/a/20261210A0CX8X00"
+    },
+    {
+      "title": "美联储宣布加息25个基点",
+      "summary": "美联储一致同意将联邦基金利率目标区间上调25个基点至4.00%至4.25%，为9月启动加息以来第二次上调。",
+      "category": "国际",
+      "url": "https://xnews.jin10.com/details/237185"
+    },
+    {
+      "title": "英伟达补交10-Q文件，黄仁勋年薪降至1美元",
+      "summary": "英伟达在宽限期最后一天补交季度报告，重新回归的CEO黄仁勋基础年薪降至1美元并放弃约1.89亿美元未归属股权。",
       "category": "科技",
-      "url": "https://kimkj.com/en/ai-board-en/?mod=document&uid=24696"
+      "url": "https://news.qq.com/rain/a/20261210A055YS00"
+    },
+    {
+      "title": "博通Q4营收同比增长97%，AI半导体收入大增245%",
+      "summary": "博通第四财季营收354.4亿美元创纪录，AI半导体收入同比增长245%，预计下一财季营收约387亿美元。",
+      "category": "科技",
+      "url": "https://news.qq.com/rain/a/20261210A055YS00"
+    },
+    {
+      "title": "深度求索寻求IPO估值约2500亿美元",
+      "summary": "据知情人士，深度求索正寻求在IPO中取得约2500亿美元估值，计划于明年2月初之前提交在上海上市的申请文件。",
+      "category": "科技",
+      "url": "https://finance.eastmoney.com/a/202612103952695187.html"
+    },
+    {
+      "title": "小米发布AI眼镜Pro，售价2799元",
+      "summary": "小米12月10日举办新品发布会，全新小米AI眼镜Pro正式发布，建议零售价2799元。",
+      "category": "科技",
+      "url": "https://finance.eastmoney.com/a/202612103952695187.html"
+    },
+    {
+      "title": "新加坡樟宜机场数据泄露，约170万乘客信息外泄",
+      "summary": "樟宜机场集团发生网络安全事件，云端计算环境遭未授权访问，约170万名乘客护照信息外泄，机场关键系统未受影响。",
+      "category": "国际",
+      "url": "https://finance.eastmoney.com/a/202612103952695187.html"
+    },
+    {
+      "title": "韩国宣布建造第二座航天中心",
+      "summary": "韩国宇宙航空厅宣布将建造第二座航天中心，专供今后重点发展的可重复使用火箭和民间航天企业商业发射。",
+      "category": "国际",
+      "url": "https://cbgc.scol.com.cn/news/8212764"
+    },
+    {
+      "title": "加拿大央行连续第二次加息25个基点",
+      "summary": "加拿大央行9日宣布将基准利率上调25个基点至2.75%，为2026年年内第二次加息，并暗示后续行动趋于谨慎。",
+      "category": "国际",
+      "url": "https://news.qq.com/rain/a/20261210A0CYK000"
+    },
+    {
+      "title": "2026年电影贺岁档票房已超5亿元",
+      "summary": "截至12月9日，2026年电影贺岁档票房已突破5亿元，已有超过70部电影定档贺岁档。",
+      "category": "文化",
+      "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11673746972475574767&channelId=1119"
     }
   ],
   "publish_attempt": 1,
-  "run_id": "20261210-170000-a1b2",
+  "run_id": "20261211-001216-42d8",
   "schema": "xiaozhi.news/1"
 }
