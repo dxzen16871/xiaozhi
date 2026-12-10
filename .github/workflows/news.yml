@@ -1,0 +1,74 @@
+name: news
+# 写入链路：repository_dispatch（主链路，即时）/ workflow_dispatch（手动补跑）/ schedule（每日看门狗）
+# 投放成功 = Pages 上 news/latest.json 的 run_id 等于本次投放标记（见 AI.html 第 04 节）
+on:
+  repository_dispatch:
+    types: [publish-news]
+  workflow_dispatch:
+    inputs:
+      news_json:
+        description: "新闻 JSON（xiaozhi.news/1），粘贴后补跑"
+        required: true
+        type: string
+  schedule:
+    - cron: "0 0 * * *" # 每天 08:00 北京时间，看门狗
+
+concurrency:
+  group: news-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 准备投放 payload
+        env:
+          DISPATCH_NEWS: ${{ toJson(github.event.client_payload.news) }}
+          MANUAL_NEWS: ${{ inputs.news_json }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "repository_dispatch" ]; then
+            printf '%s' "$DISPATCH_NEWS" > payload.json
+          else
+            printf '%s' "$MANUAL_NEWS" > payload.json
+          fi
+          python -c "import json; json.load(open('payload.json'))"
+      - name: 投放 + 清理
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_OWNER: ${{ github.repository_owner }}
+          GH_REPO: ${{ github.event.repository.name }}
+        run: |
+          python scripts/write_news.py --input payload.json --backend github \
+            --emit-payload .publish-state.json
+      - name: 5 分钟校对（只重投一次）
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_OWNER: ${{ github.repository_owner }}
+          GH_REPO: ${{ github.event.repository.name }}
+          NOTIFY_WEBHOOK: ${{ secrets.NOTIFY_WEBHOOK }}
+        run: |
+          python scripts/verify_and_retry.py \
+            --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" \
+            --payload payload.json --state .publish-state.json
+
+  watchdog:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 检查当天简报是否已在 Pages 生效
+        env:
+          NOTIFY_WEBHOOK: ${{ secrets.NOTIFY_WEBHOOK }}
+        run: |
+          python scripts/verify_and_retry.py --watchdog --wait 0 \
+            --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
