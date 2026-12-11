@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动 MCP 桥接 (folderOpen)",
+      "detail": "打开文件夹时自动启动 MCP 桥接；若 mcp_pipe.py 已在运行则跳过；后台运行，不阻塞 VS Code；运行记录写入 /tmp/mcp-task.log",
+      "type": "shell",
+      "command": "bash -c 'echo \"[folderOpen] $(date -u +%FT%TZ) task-triggered\" >> /tmp/mcp-task.log; if pgrep -f \"[m]cp_pipe.py\" >/dev/null; then echo \"[folderOpen] $(date -u +%FT%TZ) skip-already-running\" >> /tmp/mcp-task.log; else echo \"[folderOpen] $(date -u +%FT%TZ) launching-start-mcp.sh\" >> /tmp/mcp-task.log; setsid --fork nohup bash .devcontainer/start-mcp.sh >/tmp/start-mcp.out 2>&1 < /dev/null; echo \"[folderOpen] $(date -u +%FT%TZ) launched\" >> /tmp/mcp-task.log; fi'",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "shared"
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}
