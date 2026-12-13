@@ -38,11 +38,21 @@ def normalize(news, run_id=None, publish_attempt=1):
     if not isinstance(out.get("items"), list) or not out["items"]:
         raise ValueError("items 必须是非空列表")
     items = []
+    seen_urls = set()
     for it in out["items"]:
         if not isinstance(it, dict) or not it.get("title"):
             raise ValueError("每条 item 必须有 title")
+        url = str(it.get("url", "") or "").strip()
+        if url and url in seen_urls:
+            # 优雅降级：保留标题/摘要/简报，只置空后出现的重复链接，
+            # 不整份拦截，避免当天无新新闻；url 只出现在设备端“来源：”一行。
+            print(f"warning: duplicate url blanked for item: {it['title']}",
+                  file=sys.stderr)
+            url = ""
+        elif url:
+            seen_urls.add(url)
         items.append({"title": it["title"], "summary": it.get("summary", ""),
-                      "category": it.get("category", ""), "url": it.get("url", "")})
+                      "category": it.get("category", ""), "url": url})
     out["items"] = items
     if not out.get("brief"):
         raise ValueError("brief 不能为空（200-300 字、可直接朗读的中文简报）")
@@ -99,20 +109,50 @@ def write_github(news):
 
 
 def purge(root, backend, days=2):
-    """只保留今天 + 昨天（按自然日）；latest.json 故意不删。"""
-    keep = {today_beijing().isoformat(),
-            (today_beijing() - datetime.timedelta(days=1)).isoformat()}
-    # 本地后端：直接删过期归档；GitHub 后端：为安全起见只列出应删文件，
-    # 由调用方确认——workflow 里每次写入后默认走本地清理逻辑的等价检查。
-    arch = os.path.join(root, "news", "archive")
+    """只保留最近 days 天（默认今天 + 昨天，按自然日）；latest.json 故意不删。
+
+    GitHub 后端走 Contents API 真正 DELETE 过期存档（旧版只列出不删，
+    导致存档一天一份无限累积）。清理失败只打 warning、不抛错，
+    避免新闻已写入却因清理失败让整个工作流变红、跳过校对步骤。
+    """
+    today = today_beijing()
+    keep = {(today - datetime.timedelta(days=i)).isoformat()
+            for i in range(max(days, 1))}
     removed = []
+    if backend == "github":
+        owner, repo = os.environ["GH_OWNER"], os.environ["GH_REPO"]
+        branch = os.environ.get("GH_BRANCH", "main")
+        token = os.environ["GH_PAT"]
+        try:
+            entries = _gh(f"/repos/{owner}/{repo}/contents/news/archive"
+                          f"?ref={branch}", token)
+        except Exception as e:
+            print(f"warning: purge list failed: {e}", file=sys.stderr)
+            return removed
+        if isinstance(entries, list):
+            for entry in entries:
+                name = entry.get("name", "")
+                m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\.json", name)
+                if not m or m.group(1) in keep or not entry.get("sha"):
+                    continue
+                try:
+                    _gh(f"/repos/{owner}/{repo}/contents/news/archive/{name}",
+                        token, "DELETE",
+                        {"message": f"news: purge archive {name} "
+                                    f"(keep {days} days)",
+                         "sha": entry["sha"], "branch": branch})
+                    removed.append(name)
+                except Exception as e:
+                    print(f"warning: purge delete {name} failed: {e}",
+                          file=sys.stderr)
+        return removed
+    arch = os.path.join(root, "news", "archive")
     if os.path.isdir(arch):
         for name in os.listdir(arch):
             m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\.json", name)
             if m and m.group(1) not in keep:
+                os.remove(os.path.join(arch, name))
                 removed.append(name)
-                if backend == "local":
-                    os.remove(os.path.join(arch, name))
     return removed
 
 
@@ -138,7 +178,9 @@ def main():
         write_local(args.root, news)
     else:
         write_github(news)
-    purge(args.root, args.backend, args.retention_days)
+    removed = purge(args.root, args.backend, args.retention_days)
+    if removed:
+        print(f"purged expired archives: {removed}")
     if args.emit_payload:
         with open(args.emit_payload, "w", encoding="utf-8") as f:
             json.dump({"run_id": news["run_id"], "publish_attempt": news["publish_attempt"],
